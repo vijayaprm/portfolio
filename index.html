@@ -1,190 +1,141 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible"  content="IE=edge">
-    <meta name="viewport" content="width=device-width, intial-scale=1.0">
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/23512ab8ea.js" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vijaya Pratap Reddy</title>
+<meta name="description" content="Vijaya Pratap Reddy is a full-stack engineer in Bengaluru working in TypeScript, Python and React.">
+<meta property="og:title" content="Vijaya Pratap Reddy, full-stack engineer">
+<meta property="og:description" content="Projects in TypeScript, Python and React: Classy, an automated stock trader, InfinityCast and clipwin.">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="header">
-    <div class="container">
-        <nav>
-            <img src="images/logo.png" class="logo">
-            <ul id="sidemenu">
-                <li><a href="#header">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <i class="fa-solid fa-xmark" onclick="closemenu()"></i>
-            </ul>
-            <i class="fa-solid fa-bars" onclick="openmenu()"></i>
+<a class="skip" href="#work">Skip to projects</a>
 
+<header>
+  <nav aria-label="Main">
+    <a class="name" href="#top" id="top">Vijay</a>
+    <a href="#work">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="intro">
+    <h1>I'm Vijaya Pratap Reddy, a full-stack engineer in Bengaluru.</h1>
+    <p>I work mostly in TypeScript, Python and React. I'm a Lead Engineer at a healthcare technology startup, across data pipelines, cloud infrastructure and AI features.</p>
+    <p>I like problems where something is slow, manual or quietly broken, and the fix means understanding the layer underneath.</p>
+    <p class="links"><a class="button" href="#work">See my projects</a> <a href="https://github.com/vijayaprm">GitHub</a> <a href="https://www.linkedin.com/in/vijaya-pratap-reddy">LinkedIn</a></p>
+  </div>
+  <img class="portrait" src="images/VPRM.jpg" width="624" height="811" alt="Portrait of Vijay in a blue kurta with a leaf pattern">
+</header>
 
-        </nav>
-        <div class="header-text">
-            <p>Web Devolper</p>
-            <h1>Hi, I'm <span>Vijay</span>,<br>B'Tech CSE Student</h1>
-        </div>
+<main id="work">
+  <article class="classy">
+    <div>
+      <h2>Classy</h2>
+      <p class="lead">A school platform that can check attendance from classroom CCTV.</p>
+      <p>Each role in the school gets its own portal. A computer vision service works from the classroom cameras, so checking attendance doesn't have to mean calling out names.</p>
+      <p class="tech">TypeScript, React, Node.js, PostgreSQL, Python, PyTorch</p>
+      <p class="state">In development. The code is private.</p>
     </div>
-</div>
-<!-- ---------------------about---------------- -->
-<div id="about">
-    <div class="container">
-        <div class="row">
-        <div class="about-col-1">
-            <img src="images/VPRM.jpg">
-        </div>
-        <div class="about-col-2">
-            <h1 class="sub-title">About Me</h1>
-            <p>I'm Vijaya Pratap Reddy M. I am currently pursuing my B'Tech Degree in Computer Science Engineering from Indian Institute of Information Technology Trichy.
-                I would describe myself as a happy,confident and determined person who is a very fast learner,and who is always hungry to learn and improve.
-                Apart from academics i keep myself fit and active, which ensures my energy and concentration levels are at optimum level.
-            </p>
-            <div class="tab-titles">
-                <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-                <p class="tab-links" onclick="opentab('education')">Education</p>
-                <p class="tab-links" onclick="opentab('experience')">Experience</p>
-            </div>
-            <div class="tab-contents active-tab" id="skills">
-                <ul>
-                    <li><span>Programming Languages</span><br>C ,C++ ,Python ,Javascript</li>
-                    <li><span>Web Devolpment</span><br>HTML,CSS,Bootstrap,jQuery</li>
-                    <li><span>Systems</span><br>Windows,Ubuntu</li>
-                </ul>
-            </div>
-            <div class="tab-contents" id="education">
-                <ul>
-                    <li><span>2020-present</span><br>Indian Institute of Information Technology Tiruchirappalli</li>
-                    <li><span>2020</span><br>Narayana Residential PU College, Cheemasandra, Bangalore</li>
-                    <li><span>2018</span><br>Narayana E-Techno School, Vidyaranyapura, Bangalore</li>
-                </ul>
-            </div>
-            <div class="tab-contents" id="experience">
-                <ul>
-                    <li><span></span><br></li>
-                    <li><span></span><br></li>
-                    <li><span></span><br></li>
-                </ul>
-            </div>
-        </div>
-        </div>
-    </div>
-</div>
-<!-- ---------------------services---------------- -->
-<div id="services">
-    <div class="container">
-        <h1 class="sub-title">My Services</h1>
-        <div class="services-list">
-            <div>
-                <i class="fa-solid fa-code"></i>
-                <h2>Web Devolper</h2>
-                <p>vdfvdfdf helv sfdovs vsv odc sd sdf hello hi i am vijay apratap reddy m nisddnf sdf osdjfsd dfjsdkdv sddivssdv sd</p>
-                <a href="#">Learn More</a>
-            </div>
-            <div>
-                <i class="fa-solid fa-file-code"></i>
-                <h2>Programmer</h2>
-                <p>vdfvdfdf helv sfdovs vsv odc sd sdf hello hi i am vijay apratap reddy m nisddnf sdf osdjfsd dfjsdkdv sddivssdv sd</p>
-                <a href="#">Learn More</a>
-            </div>
-            <div>
-                <i class="fa-solid fa-user-robot"></i>
-                <h2>ML Engineering</h2>
-                <p>vdfvdfdf helv sfdovs vsv odc sd sdf hello hi i am vijay apratap reddy m nisddnf sdf osdjfsd dfjsdkdv sddivssdv sd</p>
-                <a href="#">Learn More</a>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- ---------------------portfolio---------------- -->
-<div id="portfolio">
-    <div class="container">
-        <h1 class="sub-title">My Projects</h1>
-        <div class="work-list">
-            <div class="work">
-                <img src="images/work-1.png" >
-                <div class="layer">
-                    <h3>Social Media App</h3>
-                    <p>this app connect you to vijay pratap reddy.m</p>
-                    <a href="#"><i class="fa-solid fa-up-right-from-square"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/work-2.png" >
-                <div class="layer">
-                    <h3>Social Media App</h3>
-                    <p>this app connect you to vijay pratap reddy.m</p>
-                    <a href="#"><i class="fa-solid fa-up-right-from-square"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/work-3.png" >
-                <div class="layer">
-                    <h3>Social Media App</h3>
-                    <p>this app connect you to vijay pratap reddy.m</p>
-                    <a href="#"><i class="fa-solid fa-up-right-from-square"></i></a>
-                </div>
-            </div>
-        </div>
-        <a href="#" class="btn">See More</a>
-    </div>
-</div>
-<!-- ---------------------Contact---------------- -->
-<div id="contact">
-    <div class="container">
-        <div class="row">
-            <div class="contact-left">
-                <h1 class="sub-title">Contact me</h1>
-                <p><i class="fa-solid fa-envelope"></i>vijayapratapreddy.m@gmial.com</p>
-                <p><i class="fa-solid fa-phone"></i>+91-7019013052</p>
-                <div class="social-icons">
-                    <a href=""><i class="fa-brands fa-instagram"></i></a>
-                    <a href=""><i class="fa-brands fa-linkedin"></i></a>
-                    <a href=""><i class="fa-brands fa-hackerrank"></i></a>
-                    <a href=""><i class="fa-brands fa-square-twitter"></i></a>
-                </div>
-                <a href="https://drive.google.com/file/d/1S7P5EO7zyi-mgCZV8KDiDzn2v5qzsIsm/view?usp=sharing"  download class="btn btn2">Downlond CV</a>
-            </div>
-            <div class="contact-right">
-                <form>
-                    <input type="text" name="Name" placeholder="Your Name" required>
-                    <input type="email" name="Email" placeholder="Your Email" required>
-                    <textarea name="Message" rows="6" placeholder="Your Message" ></textarea>
-                    <button type="submit" class="btn btn2">Submit</button>
-                </form>
-            </div>
-        </div>
-    </div>
-    <div class="copyright">
-        <p>Copyright 2022 © VPRM.Made with <i class="fa-solid fa-heart"></i> by Vijay</p>
-    </div>
-</div>
-<script>
-    var tablinks =document.getElementsByClassName("tab-links")
-    var tabcontents =document.getElementsByClassName("tab-contents")
-    function opentab(tabname){
-        for(tablink of tablinks){
-            tablink.classList.remove("active-link")
-        }
-        for(tabcontent of tabcontents){
-            tabcontent.classList.remove("active-tab")
-        }
-        event.currentTarget.classList.add("active-link")
-        document.getElementById(tabname).classList.add("active-tab")
-    }
-</script>
-<script>
-    var sidemenu =document.getElementById("sidemenu");
+    <figure>
+      <svg viewBox="0 0 560 380" role="img" aria-label="Drawing of a classroom seen from a ceiling camera, with a frame around each seated student and one empty desk">
+        <rect width="560" height="380" rx="10" fill="#0e2a86"/>
+        <path d="M0 120H560V370a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10Z" fill="#dfe6ff"/>
+        <path d="M120 24H440V92H120Z" fill="#17402f"/><path d="M120 92H440V99H120Z" fill="#c98f4b"/>
+        <path d="M146 46h90M146 62h130M330 46h70" stroke="#d9efe2" stroke-width="4" stroke-linecap="round"/>
+        <g id="seats"></g>
+      </svg>
+      <figcaption>Illustration of the attendance check. One desk is empty.</figcaption>
+    </figure>
+  </article>
 
-    function openmenu(){
-        sidemenu.style.right="0";
-    }
-    function closemenu(){
-        sidemenu.style.right="-200px"
-    }
-</script>
+  <article class="trader">
+    <div>
+      <h2>Automated stock trader</h2>
+      <p class="lead">An event-driven trading system for stocks on India's National Stock Exchange.</p>
+      <p>It connects to a live broker, reads the sentiment of market news, and runs every order through risk checks before it is placed. A React dashboard follows along over WebSockets.</p>
+      <p class="tech">Python, FastAPI, React, WebSockets</p>
+      <p class="state">A personal project. The code is private.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 560 380" role="img" aria-label="Diagram: prices and news feed the trading system, orders pass a risk check, then go to the broker">
+        <g id="candles"></g>
+        <path d="M150 268C210 268 210 300 262 300M150 334C210 334 210 300 262 300M402 300H444" fill="none" stroke="#ffc63a" stroke-width="4"/>
+        <g font-size="19" font-weight="700" text-anchor="middle">
+          <rect x="24" y="246" width="126" height="44" rx="8" fill="#fff"/><text x="87" y="275" fill="#1d1647">Prices</text>
+          <rect x="24" y="312" width="126" height="44" rx="8" fill="#fff"/><text x="87" y="341" fill="#1d1647">News</text>
+          <rect x="262" y="268" width="140" height="64" rx="8" fill="#ffc63a"/><text x="332" y="306" fill="#1d1647">Risk check</text>
+          <rect x="444" y="278" width="96" height="44" rx="8" fill="#fff"/><text x="492" y="307" fill="#1d1647">Broker</text>
+        </g>
+      </svg>
+      <figcaption>Illustration only. The candles are not real market data.</figcaption>
+    </figure>
+  </article>
+
+  <article class="cast">
+    <div>
+      <h2>InfinityCast</h2>
+      <p class="lead">Screen sharing straight from one browser to another.</p>
+      <p>There is no signaling server: the two sides swap compressed session keys by copy and paste, so the whole app is static files. Several viewers can join, and chat runs over the same direct connections.</p>
+      <p class="tech">JavaScript, WebRTC, Vite</p>
+      <p class="links"><a class="button" href="https://vijayaprm.github.io/p2p-screen-share/">Open the live demo</a> <a href="https://github.com/vijayaprm/p2p-screen-share">Code</a></p>
+    </div>
+    <figure><img src="images/infinitycast.png" width="1280" height="822" loading="lazy" alt="InfinityCast sharing a code editor, with the chat and the list of viewers open"></figure>
+  </article>
+
+  <article class="clip">
+    <div>
+      <h2>clipwin</h2>
+      <p class="lead">A clipboard history popup for GNOME on Wayland.</p>
+      <p>I wrote it because the existing popup silently failed to paste images. It reads the history that GPaste already keeps and puts your choice back on the clipboard itself, for text and images alike.</p>
+      <p class="tech">Python, GTK4, D-Bus</p>
+      <p class="links"><a class="button" href="https://github.com/vijayaprm/clipwin">See the code</a></p>
+    </div>
+    <figure>
+      <div class="popup" role="img" aria-label="Drawing of the clipwin popup, listing two text entries and an image">
+        <p class="keys"><kbd>Super</kbd> <kbd>V</kbd></p>
+        <p class="search">Search</p>
+        <p>npm run build</p>
+        <p class="pic"></p>
+        <p>Meeting moved to 4 pm</p>
+      </div>
+      <figcaption>Drawing of the popup with sample entries.</figcaption>
+    </figure>
+  </article>
+</main>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <ol>
+    <li><time>Jun 2026 to now</time><div><h3>Lead Engineer</h3><p>Healthcare technology startup. I lead a team of seven across frontend, API, Python and test automation.</p></div></li>
+    <li><time>Aug 2024 to Jun 2026</time><div><h3>Junior Software Developer</h3><p>Same company, and acting team lead for almost a year before the promotion. I wrote MongoDB aggregation pipelines in TypeScript, built a Kubernetes orchestrator on AWS that runs pods on demand, and helped add AI for classification, text extraction and summaries.</p></div></li>
+    <li><time>May 2024 to Jul 2024</time><div><h3>MERN Stack Developer Intern</h3><p>Same company. Backend APIs in Sails.js, aggregation pipelines, and unit tests with Mocha and Jest.</p></div></li>
+    <li><time>May 2023 to Oct 2023</time><div><h3>Web Developer Intern, Seller Square</h3><p>Built a catalog generator with the ChatGPT API, React, Python and Azure, and the React frontend for a web-based margin analyzer.</p></div></li>
+    <li><time>Graduated 2024</time><div><h3>B.Tech in Computer Science and Engineering</h3><p>Indian Institute of Information Technology, Tiruchirappalli. CGPA 8.5 out of 10. NetSec Club Coordinator and Training and Placement Cell Representative.</p></div></li>
+  </ol>
+</section>
+
+<section id="skills">
+  <h2>What I work with</h2>
+  <dl>
+    <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, C++, C, Shell</dd></div>
+    <div><dt>Web and data</dt><dd>React, Node.js, Express, FastAPI, Sails.js, MongoDB, PostgreSQL, MySQL</dd></div>
+    <div><dt>Infrastructure and testing</dt><dd>Kubernetes, AWS, Azure, Google Cloud, Linux, Git, Jest, Mocha</dd></div>
+    <div><dt>AI</dt><dd>OpenAI API, PyTorch, local models, MCP servers</dd></div>
+  </dl>
+</section>
+
+<footer id="contact">
+  <h2>Say hello</h2>
+  <p>LinkedIn is the best way to reach me. My open code is on GitHub.</p>
+  <p class="links"><a class="button" href="https://www.linkedin.com/in/vijaya-pratap-reddy">Message me on LinkedIn</a> <a href="https://github.com/vijayaprm">github.com/vijayaprm</a></p>
+</footer>
+<script src="script.js"></script>
 </body>
 </html>
