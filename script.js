@@ -7,74 +7,79 @@ function whileVisible(el, start, stop) {
   new IntersectionObserver(([e]) => e.isIntersecting ? start() : stop()).observe(el);
 }
 
-// Hero: the stack
+// The moving light behind the first and last screens (WebGL, with a still CSS gradient if it is missing)
 {
-  const layers = [ // bottom to top
-    { name: 'Infrastructure', say: 'Kubernetes on AWS, with pods that start when traffic needs them.', face: '#2547d9', edge: '#1a349f',
-      art: [0, 1, 2].flatMap(r => [0, 1, 2].map(c => `<rect x="${45 + c * 75}" y="${45 + r * 75}" width="60" height="60" rx="8"/>`)).join('') },
-    { name: 'Data', say: 'Aggregation pipelines in TypeScript and data services in Python.', face: '#3a5cf0', edge: '#2743c4',
-      art: '<path d="M40 70H120L150 150H260M40 150H260M40 230H120L150 150"/><circle cx="150" cy="150" r="24"/><circle cx="60" cy="70" r="8"/><circle cx="60" cy="230" r="8"/>' },
-    { name: 'API', say: 'Node.js, Express, Sails.js and FastAPI, with tests around them.', face: '#5946bd', edge: '#3b2f8a',
-      art: '<path d="M105 80L45 150L105 220M195 80L255 150L195 220M172 70L128 230"/>' },
-    { name: 'Interface', say: 'React screens, including complex data visualizations.', face: '#7d92ff', edge: '#5367d6',
-      art: '<rect x="40" y="40" width="220" height="220" rx="14"/><path d="M40 90H260M62 65h2M84 65h2M65 225V180M105 225V135M145 225V160M185 225V120M225 225V150"/>' },
-  ];
-  $('stack').innerHTML = layers.map((l, i) => `<div class="slab" style="--i:${i};--face:${l.face};--edge:${l.edge}"><svg viewBox="0 0 300 300"><rect class="face" width="300" height="300"/><g class="ink">${l.art}</g></svg></div>`).join('');
-  const order = [3, 2, 1, 0];
-  $('layers').innerHTML = order.map(i => `<button data-i="${i}">${layers[i].name}</button>`).join('');
-  const slabs = [...$('stack').children], buttons = [...$('layers').children];
-  let now = 3, timer;
-  const pick = i => {
-    now = i;
-    slabs.forEach((s, n) => s.classList.toggle('on', n === i));
-    buttons.forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
-    $('say').textContent = layers[i].say;
+  const code = `precision highp float; uniform vec2 size, mouse; uniform float t;
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * f * (f * (f * 6. - 15.) + 10.);
+      return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+    void main() {
+      vec2 p = gl_FragCoord.xy / size;
+      vec2 q = p + (mouse - .5) * .12;
+      float a = noise(q * 1.5 + vec2(t * .06, -t * .04)), b = noise(q * 1.8 + vec2(-t * .05, t * .07) + 7.);
+      q += (vec2(a, b) - .5) * .75;
+      vec3 c = mix(vec3(.08, .16, .48), vec3(.10, .66, .70), smoothstep(.02, .48, q.x));
+      c = mix(c, vec3(.98, .72, .60), smoothstep(.42, .78, q.x) * smoothstep(-.1, .55, q.y));
+      c = mix(c, vec3(.86, .22, .46), smoothstep(.66, 1.02, q.x + (b - .5) * .3));
+      c = mix(c, vec3(.36, .10, .46), smoothstep(.55, -.1, q.y) * .85);
+      c *= .92 + .34 * a;
+      gl_FragColor = vec4(c + (hash(gl_FragCoord.xy + t) - .5) / 220., 1);
+    }`;
+  const light = box => {
+    const canvas = box.firstElementChild, gl = canvas.getContext('webgl', { antialias: false });
+    if (!gl) return canvas.remove();
+    const program = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, 'attribute vec2 p; void main() { gl_Position = vec4(p, 0, 1); }'], [gl.FRAGMENT_SHADER, code]]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, src); gl.compileShader(shader); gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return canvas.remove();
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.bindAttribLocation(program, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(program, 'p'), 2, gl.FLOAT, false, 0, 0);
+    const u = n => gl.getUniformLocation(program, n), size = u('size'), mouse = u('mouse'), time = u('t');
+    let raf, mx = .5, my = .5, x = .5, y = .5;
+    const draw = now => {
+      x += (mx - x) * .03; y += (my - y) * .03;
+      gl.uniform2f(size, canvas.width, canvas.height); gl.uniform2f(mouse, x, y); gl.uniform1f(time, 20 + now / 1000);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    const loop = now => { draw(now); raf = requestAnimationFrame(loop); };
+    // The picture is soft, so a small canvas looks the same and costs little
+    new ResizeObserver(() => { canvas.width = Math.max(2, box.clientWidth / 2.5); canvas.height = Math.max(2, box.clientHeight / 2.5); gl.viewport(0, 0, canvas.width, canvas.height); draw(calm ? 0 : performance.now()); }).observe(box);
+    if (calm) return;
+    addEventListener('pointermove', e => { mx = e.clientX / innerWidth; my = 1 - e.clientY / innerHeight; }, { passive: true });
+    whileVisible(box, () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }, () => cancelAnimationFrame(raf));
   };
-  const stop = () => clearInterval(timer);
-  let touched = calm;
-  buttons.forEach(b => b.onclick = () => { touched = true; stop(); pick(+b.dataset.i); });
-  pick(3);
-  $('say').setAttribute('aria-live', 'off');
-  $('layers').addEventListener('click', () => $('say').setAttribute('aria-live', 'polite'), { once: true, capture: true });
-  whileVisible($('stack'), () => { stop(); if (!touched) timer = setInterval(() => pick((now + 3) % 4), 2800); }, stop);
-  if (!calm && matchMedia('(hover: hover)').matches) $('top').addEventListener('pointermove', e => {
-    $('stack').style.setProperty('--rx', ((e.clientX / innerWidth - .5) * -26).toFixed(1));
-    $('stack').style.setProperty('--ry', ((e.clientY / innerHeight - .5) * -12).toFixed(1));
-  });
+  light($('sky')); light($('dusk'));
 }
 
-// Experience: drawings
+// Entrances, one after another within a group, and numbers that count up
 {
-  const things = [
-    ['Lamp', '<path d="M45 62L62 24H88L105 62ZM75 62V104M55 106H95"/>'],
-    ['Mug', '<path d="M42 40H92V94a10 10 0 0 1-10 10H52a10 10 0 0 1-10-10ZM92 54h10a12 12 0 0 1 0 28H92"/>'],
-    ['Shirt', '<path d="M52 30L28 48L40 66L50 60V104H100V60L110 66L122 48L98 30Q75 48 52 30Z"/>'],
-    ['Clock', '<circle cx="75" cy="66" r="38"/><path d="M75 42V66L92 76"/>'],
-    ['Bag', '<path d="M36 50H114L106 106H44ZM56 50a19 22 0 0 1 38 0"/>'],
-    ['Chair', '<path d="M50 24V106M50 68H98V106M50 24H60V68"/>']];
-  $('cards').innerHTML = things.map(([n, p], i) => `<g transform="translate(${40 + i % 3 * 165} ${118 + (i / 3 | 0) * 172})"><g class="pop" style="--d:${i * .13}"><rect width="150" height="156" rx="12" fill="${i % 2 ? '#ffc63a' : '#e9ecff'}"/><g fill="none" stroke="#1d1647" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${p}</g><text x="75" y="142" text-anchor="middle" font-size="19" font-weight="700" fill="#1d1647">${n}</text></g></g>`).join('');
+  const count = el => {
+    const to = +el.dataset.to, t0 = performance.now();
+    const step = now => { const k = clamp((now - t0 - 300) / 1500, 0, 1); el.textContent = Math.round(to * (1 - (1 - k) ** 4)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(entries => {
+    let n = 0;
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.style.setProperty('--n', n++);
+      e.target.classList.add('in');
+      if (!calm) e.target.querySelectorAll('[data-to]').forEach(count);
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.r').forEach(el => io.observe(el));
+  document.querySelectorAll('.crew i').forEach((el, i) => { el.style.setProperty('--q', i); el.style.setProperty('--p', i / 6 * 100 + '%'); });
+}
 
-  $('tests').innerHTML = ['returns the list', 'filters by date', 'rejects a bad id', 'handles an empty page', 'checks permissions', 'sorts newest first'].map((t, i) => {
-    const y = 122 + i * 54;
-    return `<text x="116" y="${y + 6}" class="mono" style="fill:#e9ecff">${t}</text><g class="pop" style="--d:${i * .22}"><circle cx="78" cy="${y}" r="17" fill="#ffc63a"/><path d="M70 ${y}l6 7 11-13" fill="none" stroke="#1d1647" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-  }).join('');
-
-  let dots = '';
-  const tint = ['#ffc63a', '#fff', '#7d92ff', '#1d1647'];
-  for (let i = 0; i < 52; i++) {
-    const g = i % 4;
-    dots += `<circle class="dot" r="8" cx="20" fill="${tint[g]}" style="--d:${(i * .077).toFixed(2)};--y0:${70 + (i * 137) % 340}px;--y1:${100 + g * 90 + (i * 7) % 24 - 12}px;--y2:${100 + g * 90}px"/>`;
-  }
-  $('funnel').innerHTML = dots + [['$match', 60], ['$group', 200], ['$sort', 340]].map(([t, x]) => `<rect x="${x + 6}" y="440" width="86" height="34" rx="8" fill="#fff"/><text x="${x + 49}" y="463" text-anchor="middle" class="mono" style="font-size:17px">${t}</text>`).join('')
-    + [150, 118, 84, 52].map((w, g) => `<rect class="bar" style="--d:${.4 + g * .12}" x="378" y="${84 + g * 90}" width="${w}" height="32" rx="6" fill="${tint[g]}"/>`).join('');
-
-  const crew = ['Frontend', 'Frontend', 'API', 'Python', 'Testing', 'Testing', 'Testing'];
-  const at = i => { const a = -Math.PI / 2 + i * 2 * Math.PI / 7; return [280 + Math.cos(a) * 200, 240 + Math.sin(a) * 178]; };
-  $('team').innerHTML = crew.map((_, i) => { const [x, y] = at(i); return `<path class="spoke" style="--d:${i * .1}" d="M280 240L${x} ${y}" stroke="#7d92ff" stroke-width="4"/>`; }).join('')
-    + crew.map((t, i) => { const [x, y] = at(i); return `<g class="pop" style="--d:${.2 + i * .1}"><rect x="${x - 58}" y="${y - 25}" width="116" height="50" rx="25" fill="${{ F: '#e9ecff', A: '#7d92ff', P: '#7d92ff', T: '#fff' }[t[0]]}"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="20" font-weight="700" fill="#1d1647">${t}</text></g>`; }).join('')
-    + '<circle cx="280" cy="240" r="58" fill="#ffc63a"/><text x="280" y="249" text-anchor="middle" font-size="27" font-weight="800" fill="#1d1647">Vijay</text>';
-
-  $('pods').innerHTML = '<i></i>'.repeat(24);
+// Pods follow the traffic
+{
+  $('pods').innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="--p:${i % 12 / 11 * 100}%"></i>`).join('');
   const scale = () => {
     const n = +$('traffic').value;
     [...$('pods').children].forEach((p, i) => { p.className = i < n ? 'up' : ''; });
@@ -85,47 +90,70 @@ function whileVisible(el, start, stop) {
   scale();
 }
 
-// Scrolling: progress bar, current section, experience scenes
+// Scrolling: the hero settles back, the menu and the career list follow, project cards stack
 {
-  const scenes = [...document.querySelectorAll('.stage .s')], steps = [...$('steps').children];
-  const ground = ['#2547d9', '#3b2f8a', '#2547d9', '#1d1647', '#3b2f8a'];
-  const links = [...document.querySelectorAll('#nav a[href^="#"]:not(.name)')];
-  const parts = links.map(a => document.querySelector(a.hash));
-  let active = -1, queued = false;
-  const update = () => {
-    queued = false;
-    const vh = innerHeight, max = document.documentElement.scrollHeight - vh;
-    $('progress').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    if (scrollY < vh && !calm && innerWidth > 860) $('stack').style.setProperty('--gap', 105 + scrollY / vh * 130 + 'px');
-    const line = vh * (innerWidth > 860 ? .55 : .72), box = $('steps').getBoundingClientRect();
-    $('steps').style.setProperty('--done', clamp((line - box.top) / box.height, 0, 1));
-    let i = steps.findLastIndex(s => s.getBoundingClientRect().top < line);
-    i = Math.max(0, i);
-    if (i !== active) {
-      active = i;
-      scenes.forEach((s, n) => s.classList.toggle('on', n === i));
-      steps.forEach((s, n) => s.classList.toggle('on', n === i));
-      $('stage').style.background = ground[i];
+  const menu = [...document.querySelectorAll('#nav a[href^="#"]:not(.name)')], parts = menu.map(a => document.querySelector(a.hash));
+  const jobs = [...document.querySelectorAll('#rail a')], roles = [...$('roles').children], cards = [...$('deck').children];
+  cards.forEach((c, i) => c.style.setProperty('--i', i));
+  let at = scrollY, raf = 0, job = -1;
+  const last = (list, line) => list.findLastIndex(e => e.getBoundingClientRect().top < line);
+  const place = () => {
+    raf = 0;
+    const vh = innerHeight;
+    at += (scrollY - at) * (calm ? 1 : .14);
+    if (Math.abs(scrollY - at) < .5) at = scrollY;
+    const p = clamp(at / vh, 0, 1);
+    if (!calm) {
+      $('sky').style.clipPath = `inset(0 ${p * 5}vw ${p * 8}vh round ${p * 48}px)`;
+      $('hello').style.transform = `translateY(${p * 90}px)`;
+      $('hello').style.opacity = 1 - p * 1.3;
+      const stacked = getComputedStyle(cards[0]).position === 'sticky';
+      cards.forEach((c, i) => {
+        const next = cards[i + 1];
+        if (!stacked || !next) { c.style.transform = ''; return; }
+        const k = clamp(1 - (next.getBoundingClientRect().top - 100) / (vh * .8), 0, 1);
+        c.style.transform = k ? `scale(${1 - k * .05})` : '';
+        c.style.filter = k ? `brightness(${1 - k * .45})` : '';
+      });
     }
-    const here = parts.findLastIndex(p => p.getBoundingClientRect().top < vh * .4);
-    const end = scrollY > max - 4;
-    links.forEach((a, n) => a.classList.toggle('here', n === (end ? links.length - 1 : here)));
+    if (at !== scrollY) raf = requestAnimationFrame(place);
   };
-  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-  addEventListener('scroll', ask, { passive: true });
-  addEventListener('resize', ask);
-  update();
-  // A clipped element never counts as visible, so watch its parent instead.
-  document.querySelectorAll('.rise').forEach(el => {
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); } }, { rootMargin: '0px 0px -8% 0px' });
-    io.observe(el.parentElement);
-  });
+  const follow = () => {
+    $('nav').classList.toggle('solid', scrollY > 40);
+    const here = last(parts, innerHeight * .45);
+    menu.forEach((a, i) => a.classList.toggle('here', i === here));
+    const j = Math.max(0, last(roles, innerHeight * .45));
+    if (j !== job) {
+      job = j;
+      jobs.forEach((a, i) => { a.classList.toggle('here', i === j); a.toggleAttribute('aria-current', i === j); });
+      const li = jobs[j].parentElement;
+      $('mark').style.transform = `translateY(${li.offsetTop}px)`;
+      $('mark').style.height = li.offsetHeight + 'px';
+    }
+    if (!raf) raf = requestAnimationFrame(place);
+  };
+  addEventListener('scroll', follow, { passive: true });
+  addEventListener('resize', () => { job = -1; follow(); });
+  document.fonts?.ready.then(() => { job = -1; follow(); });
+  follow();
+
+  // Cards cover each other, so bring one back when the keyboard moves into it
+  cards.forEach((c, i) => c.addEventListener('focusin', e => {
+    if (!e.target.matches(':focus-visible') || getComputedStyle(c).position !== 'sticky') return;
+    setTimeout(() => {
+      const r = e.target.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      if (hit && c.contains(hit)) return;
+      const first = $('deck').getBoundingClientRect().top + scrollY;
+      scrollTo({ top: first + cards.slice(0, i).reduce((t, p) => t + p.offsetHeight + 40, 0) - 90, behavior: 'instant' });
+    });
+  }));
+
 }
 
 // Classy
 {
-  const skin = ['#8a5a3c', '#a86f4a', '#6f452d', '#94623f'], shirt = ['#fff', '#7d92ff', '#e9ecff'];
-  $('room').innerHTML = Array.from({ length: 12 }, (_, i) => `<button class="seen" aria-pressed="${i !== 6}" aria-label="Desk ${i + 1}, student present"><svg viewBox="0 0 112 100" aria-hidden="true"><g class="kid"><path d="M26 84C26 52 86 52 86 84Z" fill="${shirt[i % 3]}"/><circle cx="56" cy="40" r="17" fill="${skin[i * 3 % 4]}"/><path d="M38 40a18 18 0 0 1 36 0c-8-9-26-9-36 0Z" fill="#0c0825"/></g><rect class="frame" x="29" y="14" width="54" height="52" rx="4"/><path d="M8 80H104V92H8Z" fill="#c98f4b"/></svg></button>`).join('');
+  const skin = ['#8a5a3c', '#a86f4a', '#6f452d', '#94623f'], shirt = ['#e9e9ee', '#4a78d0', '#c9c9d2'];
+  $('room').innerHTML = Array.from({ length: 12 }, (_, i) => `<button class="seen" aria-pressed="${i !== 6}" aria-label="Desk ${i + 1}, student present"><svg viewBox="0 0 112 100" aria-hidden="true"><g class="kid"><path d="M26 84C26 52 86 52 86 84Z" fill="${shirt[i % 3]}"/><circle cx="56" cy="40" r="17" fill="${skin[i * 3 % 4]}"/><path d="M38 40a18 18 0 0 1 36 0c-8-9-26-9-36 0Z" fill="#0b0b0d"/></g><rect class="frame" x="29" y="14" width="54" height="52" rx="4"/><path d="M8 80H104V92H8Z" fill="#3a3a42"/></svg></button>`).join('');
   const kids = [...$('room').children];
   const count = () => { $('present').textContent = `${kids.filter(k => k.getAttribute('aria-pressed') === 'true').length} of 12 present`; };
   kids.forEach(k => k.onclick = () => { k.setAttribute('aria-pressed', k.getAttribute('aria-pressed') !== 'true'); count(); });
@@ -146,7 +174,7 @@ function whileVisible(el, start, stop) {
   for (let i = 0; i < 19; i++) bars.push(next());
   const draw = () => {
     $('chart').innerHTML = bars.map((b, i) => {
-      const x = 18 + i * 29, y = v => 212 - v, color = b.c >= b.o ? '#ffc63a' : '#7d92ff';
+      const x = 18 + i * 29, y = v => 192 - v, color = b.c >= b.o ? '#45d3cd' : '#ff5c8a';
       return `<path d="M${x} ${y(b.h)}V${y(b.l)}" stroke="${color}" stroke-width="3"/><rect x="${x - 9}" y="${y(Math.max(b.o, b.c))}" width="18" height="${Math.max(3, Math.abs(b.c - b.o))}" rx="2" fill="${color}"/>`;
     }).join('');
   };
@@ -161,6 +189,7 @@ function whileVisible(el, start, stop) {
   const gate = document.querySelector('.gate');
   let run = 0;
   const send = async big => {
+    gate.classList.remove('no');
     const me = ++run, w = $('track').clientWidth, token = $('token');
     token.getAnimations().forEach(a => a.cancel());
     $('order').textContent = 'Checking the order';
@@ -220,12 +249,12 @@ function whileVisible(el, start, stop) {
   const lag = 260, life = 5000;
   const paint = (c, at) => {
     c.clearRect(0, 0, 520, 400);
-    c.lineCap = 'round'; c.lineWidth = 11;
+    c.lineCap = 'round'; c.lineWidth = 9;
     for (let i = 1; i < points.length; i++) {
       const a = points[i - 1], b = points[i];
       if (b.t > at || b.pen !== a.pen) continue;
       c.globalAlpha = clamp(1 - (at - b.t) / life, 0, 1);
-      c.strokeStyle = b.pen % 2 ? '#7d92ff' : '#ffc63a';
+      c.strokeStyle = b.pen % 2 ? '#45d3cd' : '#ff5c8a';
       c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
     }
     c.globalAlpha = 1;
@@ -242,7 +271,7 @@ function whileVisible(el, start, stop) {
     paint(hc, now); paint(vc, now - lag);
     raf = requestAnimationFrame(frame);
   };
-  const add = e => { const r = h.getBoundingClientRect(); points.push({ x: (e.clientX - r.left) / r.width * 520, y: (e.clientY - r.top - 22) / (r.height - 22) * 400, t: performance.now(), pen }); };
+  const add = e => { const r = h.getBoundingClientRect(); points.push({ x: (e.clientX - r.left) / r.width * 520, y: (e.clientY - r.top - 18) / (r.height - 18) * 400, t: performance.now(), pen }); };
   h.addEventListener('pointerdown', e => { if (!touched) points = []; touched = true; drawing = true; pen++; add(e); });
   h.addEventListener('pointermove', e => { if (drawing) add(e); });
   addEventListener('pointerup', () => { drawing = false; });
@@ -271,15 +300,4 @@ function whileVisible(el, start, stop) {
   $('find').oninput = show;
   popup.addEventListener('keydown', e => { if (e.key === 'Escape') { toggle(false); $('keys').focus(); } });
   show();
-}
-
-// Panels cover each other, so bring one back when the keyboard moves into it
-{
-  const panels = [...document.querySelectorAll('article')];
-  panels.forEach((a, i) => a.addEventListener('focusin', e => {
-    const r = e.target.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-    if (!hit || a.contains(hit) || getComputedStyle(a).position !== 'sticky') return;
-    const first = panels[0].previousElementSibling.getBoundingClientRect().bottom + scrollY;
-    scrollTo({ top: first + panels.slice(0, i).reduce((t, p) => t + p.offsetHeight - 36, 0) - 48, behavior: 'instant' });
-  }));
 }

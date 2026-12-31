@@ -7,6 +7,7 @@ To view it, open `index.html` in a browser.
 | File | What it holds |
 | --- | --- |
 | `index.html` | All the text |
-| `style.css` | Colours, type, layout and transitions |
-| `script.js` | The stack, the experience scenes and the five project demos |
-| `images/` | Portrait, leaf pattern, icon |
+| `style.css` | The theme, layout and transitions |
+| `script.js` | The moving background, scrolling and the five project demos |
+| `resume/` | The resume behind the download button |
+| `images/` | Portrait and icon |
