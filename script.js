@@ -183,6 +183,36 @@ function whileVisible(el, start, stop) {
   $('big').onclick = () => send(true);
 }
 
+// Sketch to photo: a wipe between two drawings
+{
+  const easel = $('easel'), slide = $('reveal');
+  const set = v => easel.style.setProperty('--at', v + '%');
+  slide.oninput = () => { cancelAnimationFrame(raf); played = true; set(slide.value); };
+  const buttons = [...$('hair').children];
+  const dye = b => {
+    buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+    easel.style.setProperty('--hair', b.dataset.c);
+    easel.style.setProperty('--shine', b.dataset.s);
+  };
+  buttons.forEach(b => b.onclick = () => dye(b));
+  dye(buttons[0]);
+  // The first time it shows, the photo sweeps in over the sketch
+  let raf, played = calm;
+  set(calm ? 50 : 0);
+  if (!calm) new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const t0 = performance.now();
+    const step = now => {
+      if (played) return;
+      const k = clamp((now - t0 - 300) / 1800, 0, 1), v = 62 * (1 - (1 - k) ** 3);
+      set(v); slide.value = v;
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }, { threshold: .5 }).observe(easel);
+}
+
 // InfinityCast: the viewer repeats the host a moment later
 {
   const h = $('host'), v = $('viewer'), hc = h.getContext('2d'), vc = v.getContext('2d');
@@ -241,4 +271,15 @@ function whileVisible(el, start, stop) {
   $('find').oninput = show;
   popup.addEventListener('keydown', e => { if (e.key === 'Escape') { toggle(false); $('keys').focus(); } });
   show();
+}
+
+// Panels cover each other, so bring one back when the keyboard moves into it
+{
+  const panels = [...document.querySelectorAll('article')];
+  panels.forEach((a, i) => a.addEventListener('focusin', e => {
+    const r = e.target.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    if (!hit || a.contains(hit) || getComputedStyle(a).position !== 'sticky') return;
+    const first = panels[0].previousElementSibling.getBoundingClientRect().bottom + scrollY;
+    scrollTo({ top: first + panels.slice(0, i).reduce((t, p) => t + p.offsetHeight - 36, 0) - 48, behavior: 'instant' });
+  }));
 }

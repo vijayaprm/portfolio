@@ -8,5 +8,5 @@ To view it, open `index.html` in a browser.
 | --- | --- |
 | `index.html` | All the text |
 | `style.css` | Colours, type, layout and transitions |
-| `script.js` | The stack, the experience scenes and the four project demos |
+| `script.js` | The stack, the experience scenes and the five project demos |
 | `images/` | Portrait, leaf pattern, icon |

@@ -150,6 +150,20 @@ figcaption { margin-top: 8px; font-weight: 700; }
 .wire i:nth-child(2) { animation-delay: -.5s; } .wire i:nth-child(3) { animation-delay: -1s; }
 @keyframes wire { to { left: calc(100% - 14px); } }
 
+.sketch { background: var(--peri); }
+.sketch .button { background: var(--night); color: #fff; }
+.sketch :focus-visible { outline-color: var(--night); }
+.easel { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; border-radius: 24px; overflow: clip; --at: 50%; --hair: #17121c; --shine: #3b3142; }
+.easel svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#lines { clip-path: inset(0 0 0 var(--at)); }
+#photo * , #photo { transition: fill .5s; }
+#edge { position: absolute; top: 0; bottom: 0; left: var(--at); width: 6px; margin-left: -3px; background: var(--night); }
+#edge::after { content: ""; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: var(--marigold); border: 6px solid var(--night); }
+#reveal { position: absolute; inset: 0; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.easel:focus-within { outline: 4px solid var(--night); outline-offset: 4px; }
+#hair button { background: #fff; }
+#hair button[aria-pressed=true] { background: var(--night); color: #fff; }
+
 .keys { justify-self: start; display: flex; gap: 10px; padding: 0; border: 0; background: none; }
 kbd { padding: 14px 26px; border-radius: 12px; background: var(--night); color: #fff; font: inherit; font-size: 24px; font-weight: 700; box-shadow: 0 8px 0 #0c0825; transition: transform .12s, box-shadow .12s; }
 .keys:hover kbd { transform: translateY(2px); box-shadow: 0 6px 0 #0c0825; }

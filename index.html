@@ -26,6 +26,31 @@
   <i id="progress"></i>
 </nav>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="paint">
+    <rect width="400" height="400" fill="#f7d9a0"/><circle cx="310" cy="90" r="120" fill="#ffc63a"/>
+    <path d="M96 190C80 60 150 28 205 30C280 32 326 84 312 200C308 262 330 300 338 352H66C78 300 104 262 96 190Z" fill="var(--hair)"/>
+    <path d="M40 400C48 336 104 318 160 306H240C296 318 352 336 360 400Z" fill="#2547d9"/>
+    <path d="M166 262V318Q200 352 234 318V262Z" fill="#a9683f"/>
+    <path d="M124 170C122 98 160 84 200 84S278 98 276 170C276 242 236 290 200 290S124 242 124 170Z" fill="#c98556"/>
+    <path d="M200 84C240 84 278 98 276 170C276 242 236 290 200 290C246 250 250 150 200 84Z" fill="#b87445"/>
+    <path d="M118 176C116 120 150 104 196 96C178 124 150 134 134 150C128 158 124 170 118 176ZM196 96C236 98 276 116 284 180C268 150 226 142 196 96Z" fill="var(--hair)"/>
+    <path d="M110 180C100 100 140 56 190 50M292 180C300 116 270 66 226 52M108 300C120 262 112 230 110 210" fill="none" stroke="var(--shine)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M146 158q18-12 36-2M218 156q18-10 36 2" fill="none" stroke="var(--hair)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M144 182q19-17 38 0q-19 13-38 0ZM218 182q19-17 38 0q-19 13-38 0Z" fill="#fff"/><circle cx="164" cy="181" r="8" fill="#2a1a12"/><circle cx="237" cy="181" r="8" fill="#2a1a12"/>
+    <path d="M202 184C202 206 212 216 206 222Q198 228 190 222" fill="none" stroke="#8a4e2a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M168 246Q200 234 232 246Q200 274 168 246Z" fill="#a83e3e"/><path d="M168 246Q200 252 232 246" fill="none" stroke="#702626" stroke-width="3"/>
+  </g>
+  <g id="ink"><rect width="400" height="400" fill="#fff"/><g fill="none" stroke="#1d1647" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M96 190C80 60 150 28 205 30C280 32 326 84 312 200C308 262 330 300 338 352M66 352C78 300 104 262 96 190M40 400C48 336 104 318 166 304M234 304C296 318 352 336 360 400M166 268V318Q200 352 234 318V268"/>
+    <path d="M124 170C124 242 164 290 200 290S276 242 276 170"/>
+    <path d="M118 176C116 120 150 104 196 96C178 124 150 134 134 150C128 158 124 170 118 176M196 96C236 98 276 116 284 180C268 150 226 142 196 96"/>
+    <path d="M146 158q18-12 36-2M218 156q18-10 36 2M144 182q19-17 38 0q-19 13-38 0ZM218 182q19-17 38 0q-19 13-38 0Z"/><circle cx="164" cy="181" r="5" fill="#1d1647"/><circle cx="237" cy="181" r="5" fill="#1d1647"/>
+    <path d="M202 184C202 206 212 216 206 222Q198 228 190 222M168 246Q200 234 232 246Q200 274 168 246ZM168 246Q200 252 232 246"/>
+    <path d="M112 120C122 84 150 62 184 54M126 130C136 100 158 82 186 76M288 130C280 98 258 72 228 60M106 230C110 262 100 292 88 324M302 232C306 270 316 296 322 326M298 90C304 108 306 130 304 150M118 330L104 366M136 326L126 372M262 262L250 276M268 246L252 266" stroke-width="3"/>
+  </g></g>
+</defs></svg>
+
 <header id="top">
   <div class="hello">
     <h1><span><b>Vijaya</b></span> <span><b>Pratap</b></span> <span><b>Reddy</b></span></h1>
@@ -132,6 +157,26 @@
       <p class="readout" id="order" aria-live="polite">Send an order through.</p>
       <div class="buttons"><button id="ok">Send an order</button><button id="big">Send one that's too big</button></div>
       <p class="hint">A simplified simulation with random prices, not real trades.</p>
+    </div>
+  </article>
+
+  <article class="sketch">
+    <div class="text">
+      <h3>Sketch to photo</h3>
+      <p class="lead">A neural network that turns a sketch of a face into a photo, and can change the hair colour on the way.</p>
+      <p>My final year project at college. It's a GAN trained on pairs of face photos and sketches: one network makes the picture, and another keeps judging whether it looks real.</p>
+      <p class="tech">Python, PyTorch</p>
+      <p class="links"><a class="button" href="https://github.com/vijayaprm/vprm">See the code</a></p>
+    </div>
+    <div class="demo">
+      <div class="easel" id="easel">
+        <svg viewBox="0 0 400 400" id="photo" role="img" aria-label="Coloured portrait"><use href="#paint"/></svg>
+        <svg viewBox="0 0 400 400" id="lines" role="img" aria-label="Line sketch of the same portrait"><use href="#ink"/></svg>
+        <i id="edge"></i>
+        <input id="reveal" type="range" min="0" max="100" value="50" aria-label="Move between sketch and photo">
+      </div>
+      <div class="buttons" id="hair" role="group" aria-label="Hair colour"><button data-c="#17121c" data-s="#3b3142">Black</button><button data-c="#d9a441" data-s="#f3cf7c">Blond</button><button data-c="#6b3d22" data-s="#935a36">Brown</button></div>
+      <p class="hint">Drag across the picture, then pick a hair colour. It's a drawing of the idea, not output from the model.</p>
     </div>
   </article>
 
