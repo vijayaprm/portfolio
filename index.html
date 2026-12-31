@@ -4,137 +4,192 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vijaya Pratap Reddy</title>
-<meta name="description" content="Vijaya Pratap Reddy is a full-stack engineer in Bengaluru working in TypeScript, Python and React.">
+<meta name="description" content="Vijaya Pratap Reddy is a Lead Engineer at The Valor Solution, working across TypeScript, Python, React and Kubernetes from Bengaluru.">
 <meta property="og:title" content="Vijaya Pratap Reddy, full-stack engineer">
-<meta property="og:description" content="Projects in TypeScript, Python and React: Classy, an automated stock trader, InfinityCast and clipwin.">
+<meta property="og:description" content="Lead Engineer at The Valor Solution. Try small versions of Classy, an automated stock trader, InfinityCast and clipwin.">
 <meta property="og:type" content="website">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to projects</a>
+<a class="skip" href="#experience">Skip to experience</a>
+<nav id="nav" aria-label="Main">
+  <a class="name" href="#top">Vijay</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+  <i id="progress"></i>
+</nav>
 
-<header>
-  <nav aria-label="Main">
-    <a class="name" href="#top" id="top">Vijay</a>
-    <a href="#work">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <div class="intro">
-    <h1>I'm Vijaya Pratap Reddy, a full-stack engineer in Bengaluru.</h1>
-    <p>I work mostly in TypeScript, Python and React. I'm a Lead Engineer at a healthcare technology startup, across data pipelines, cloud infrastructure and AI features.</p>
-    <p>I like problems where something is slow, manual or quietly broken, and the fix means understanding the layer underneath.</p>
-    <p class="links"><a class="button" href="#work">See my projects</a> <a href="https://github.com/vijayaprm">GitHub</a> <a href="https://www.linkedin.com/in/vijaya-pratap-reddy">LinkedIn</a></p>
+<header id="top">
+  <div class="hello">
+    <h1><span><b>Vijaya</b></span> <span><b>Pratap</b></span> <span><b>Reddy</b></span></h1>
+    <p class="now">Lead Engineer at The Valor Solution</p>
+    <p>I fix things that are slow, manual or quietly broken, usually one layer further down. Pick a layer to see what I do there.</p>
+    <div class="layers" id="layers" role="group" aria-label="Layers of the stack"></div>
+    <p class="say" id="say" aria-live="polite"></p>
   </div>
-  <img class="portrait" src="images/VPRM.jpg" width="624" height="811" alt="Portrait of Vijay in a blue kurta with a leaf pattern">
+  <div class="scene" aria-hidden="true"><div class="stack" id="stack"></div></div>
 </header>
 
-<main id="work">
-  <article class="classy">
-    <div>
-      <h2>Classy</h2>
-      <p class="lead">A school platform that can check attendance from classroom CCTV.</p>
-      <p>Each role in the school gets its own portal. A computer vision service works from the classroom cameras, so checking attendance doesn't have to mean calling out names.</p>
-      <p class="tech">TypeScript, React, Node.js, PostgreSQL, Python, PyTorch</p>
-      <p class="state">In development. The code is private.</p>
-    </div>
-    <figure>
-      <svg viewBox="0 0 560 380" role="img" aria-label="Drawing of a classroom seen from a ceiling camera, with a frame around each seated student and one empty desk">
-        <rect width="560" height="380" rx="10" fill="#0e2a86"/>
-        <path d="M0 120H560V370a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10Z" fill="#dfe6ff"/>
-        <path d="M120 24H440V92H120Z" fill="#17402f"/><path d="M120 92H440V99H120Z" fill="#c98f4b"/>
-        <path d="M146 46h90M146 62h130M330 46h70" stroke="#d9efe2" stroke-width="4" stroke-linecap="round"/>
-        <g id="seats"></g>
+<main>
+<section id="experience">
+  <div class="head">
+    <h2 class="rise">Intern to Lead Engineer in just over two years</h2>
+    <p class="rise">All of that at The Valor Solution, a healthcare technology startup based in the US. Before it came an internship at Seller Square.</p>
+  </div>
+  <div class="story">
+    <div class="stage" id="stage">
+      <!-- Seller Square -->
+      <svg class="s" viewBox="0 0 560 480" role="img" aria-label="Drawing: one typed request turns into a page of catalog cards">
+        <rect x="40" y="36" width="480" height="58" rx="12" fill="#fff"/><text x="62" y="73" class="mono">Write a catalog entry for a</text><rect x="368" y="52" width="3" height="28" fill="#2547d9" class="blink"/>
+        <g id="cards"></g>
       </svg>
-      <figcaption>Illustration of the attendance check. One desk is empty.</figcaption>
-    </figure>
+      <!-- Valor intern -->
+      <svg class="s" viewBox="0 0 560 480" role="img" aria-label="Drawing: a list of unit tests passing one after another">
+        <rect x="40" y="36" width="480" height="408" rx="16" fill="#1d1647"/><circle cx="68" cy="64" r="6" fill="#ffc63a"/><circle cx="90" cy="64" r="6" fill="#e9ecff"/>
+        <g id="tests"></g>
+      </svg>
+      <!-- Aggregation -->
+      <svg class="s" viewBox="0 0 560 480" role="img" aria-label="Drawing: many records pass through match, group and sort stages and come out as four totals">
+        <g id="funnel"></g>
+      </svg>
+      <!-- Kubernetes -->
+      <div class="s pods">
+        <div id="pods" role="img" aria-label="Pods running"></div>
+        <label for="traffic">Traffic <output id="podcount" for="traffic"></output></label>
+        <input id="traffic" type="range" min="1" max="24" value="7">
+      </div>
+      <!-- Lead -->
+      <svg class="s" viewBox="0 0 560 480" role="img" aria-label="Drawing: a team of seven around Vijay, with two frontend, one API and one Python engineer, and three automation testers">
+        <g id="team"></g>
+      </svg>
+    </div>
+    <ol class="steps" id="steps">
+      <li>
+        <p class="who"><b>Seller Square</b> Web Developer Intern</p><time>May 2023 to Oct 2023</time>
+        <h3>A catalog that writes itself</h3>
+        <p>I built a catalog generator with the ChatGPT API, React, Python and Azure. I also designed and built the React frontend for Margin, a web-based analyzer.</p>
+      </li>
+      <li>
+        <p class="who"><b>The Valor Solution</b> MERN Stack Developer Intern</p><time>May 2024 to Jul 2024</time>
+        <h3>APIs, and the tests that hold them up</h3>
+        <p>I developed backend APIs in Sails.js, wrote unit tests with Mocha and Jest, and connected TypeScript services across several repositories.</p>
+      </li>
+      <li>
+        <p class="who"><b>The Valor Solution</b> Junior Software Developer</p><time>Aug 2024 to Jun 2026</time>
+        <h3>Making the data move faster</h3>
+        <p>I wrote MongoDB aggregation pipelines in TypeScript, and Python services that move data between systems and send event-based SMS and forms. I helped add AI for classification, text extraction and summaries.</p>
+      </li>
+      <li>
+        <p class="who"><b>The Valor Solution</b> Junior Software Developer</p><time>Acting team lead for almost a year of that role</time>
+        <h3>Pods that show up when they're needed</h3>
+        <p>I built a Kubernetes orchestrator on AWS that runs pods on demand with traffic, replacing hand-written YAML for each one. It began with CronJobs and Jobs, and later moved to Deployments. Drag the traffic slider to try the idea.</p>
+      </li>
+      <li>
+        <p class="who"><b>The Valor Solution</b> Lead Engineer</p><time>Jun 2026 to now</time>
+        <h3>Leading a team of seven</h3>
+        <p>Two frontend engineers, one API engineer, one Python engineer and three automation testers. I still work across the stack with them.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="head"><h2 class="rise">Things I've built. Go on, touch them.</h2></div>
+
+  <article class="classy">
+    <div class="text">
+      <h3>Classy</h3>
+      <p class="lead">A school platform that can check attendance from classroom CCTV.</p>
+      <p>Each role in the school gets its own portal, and a computer vision service works from the classroom cameras.</p>
+      <p class="tech">TypeScript, React, Node.js, PostgreSQL, Python, PyTorch</p>
+      <p>In development. The code is private.</p>
+    </div>
+    <div class="demo">
+      <div class="room"><div id="room"></div><i class="scan"></i></div>
+      <p class="readout" id="present" aria-live="polite"></p>
+      <p class="hint">Tap a desk to send a student out or bring one back.</p>
+    </div>
   </article>
 
   <article class="trader">
-    <div>
-      <h2>Automated stock trader</h2>
+    <div class="text">
+      <h3>Automated stock trader</h3>
       <p class="lead">An event-driven trading system for stocks on India's National Stock Exchange.</p>
-      <p>It connects to a live broker, reads the sentiment of market news, and runs every order through risk checks before it is placed. A React dashboard follows along over WebSockets.</p>
+      <p>It connects to a live broker, reads the sentiment of market news, and runs risk checks before every order.</p>
       <p class="tech">Python, FastAPI, React, WebSockets</p>
-      <p class="state">A personal project. The code is private.</p>
+      <p>A personal project. The code is private.</p>
     </div>
-    <figure>
-      <svg viewBox="0 0 560 380" role="img" aria-label="Diagram: prices and news feed the trading system, orders pass a risk check, then go to the broker">
-        <g id="candles"></g>
-        <path d="M150 268C210 268 210 300 262 300M150 334C210 334 210 300 262 300M402 300H444" fill="none" stroke="#ffc63a" stroke-width="4"/>
-        <g font-size="19" font-weight="700" text-anchor="middle">
-          <rect x="24" y="246" width="126" height="44" rx="8" fill="#fff"/><text x="87" y="275" fill="#1d1647">Prices</text>
-          <rect x="24" y="312" width="126" height="44" rx="8" fill="#fff"/><text x="87" y="341" fill="#1d1647">News</text>
-          <rect x="262" y="268" width="140" height="64" rx="8" fill="#ffc63a"/><text x="332" y="306" fill="#1d1647">Risk check</text>
-          <rect x="444" y="278" width="96" height="44" rx="8" fill="#fff"/><text x="492" y="307" fill="#1d1647">Broker</text>
-        </g>
-      </svg>
-      <figcaption>Illustration only. The candles are not real market data.</figcaption>
-    </figure>
+    <div class="demo">
+      <svg id="chart" viewBox="0 0 560 220" role="img" aria-label="Simulated candlestick chart"></svg>
+      <div class="track" id="track"><span>Order</span><span class="gate">Risk check</span><span>Broker</span><i id="token"></i></div>
+      <p class="readout" id="order" aria-live="polite">Send an order through.</p>
+      <div class="buttons"><button id="ok">Send an order</button><button id="big">Send one that's too big</button></div>
+      <p class="hint">A simplified simulation with random prices, not real trades.</p>
+    </div>
   </article>
 
   <article class="cast">
-    <div>
-      <h2>InfinityCast</h2>
+    <div class="text">
+      <h3>InfinityCast</h3>
       <p class="lead">Screen sharing straight from one browser to another.</p>
-      <p>There is no signaling server: the two sides swap compressed session keys by copy and paste, so the whole app is static files. Several viewers can join, and chat runs over the same direct connections.</p>
+      <p>There is no signaling server: the two sides swap compressed session keys by copy and paste, so the whole app is static files.</p>
       <p class="tech">JavaScript, WebRTC, Vite</p>
       <p class="links"><a class="button" href="https://vijayaprm.github.io/p2p-screen-share/">Open the live demo</a> <a href="https://github.com/vijayaprm/p2p-screen-share">Code</a></p>
     </div>
-    <figure><img src="images/infinitycast.png" width="1280" height="822" loading="lazy" alt="InfinityCast sharing a code editor, with the chat and the list of viewers open"></figure>
+    <div class="demo">
+      <div class="windows">
+        <figure><canvas id="host" width="520" height="400" aria-label="Host window, draw here"></canvas><figcaption>Host: draw here</figcaption></figure>
+        <div class="wire" aria-hidden="true"><i></i><i></i><i></i></div>
+        <figure><canvas id="viewer" width="520" height="400" aria-label="Viewer window, mirrors the host"></canvas><figcaption>Viewer</figcaption></figure>
+      </div>
+      <p class="hint">This picture imitates the idea on one page. The live demo does it for real between two browsers.</p>
+    </div>
   </article>
 
   <article class="clip">
-    <div>
-      <h2>clipwin</h2>
+    <div class="text">
+      <h3>clipwin</h3>
       <p class="lead">A clipboard history popup for GNOME on Wayland.</p>
-      <p>I wrote it because the existing popup silently failed to paste images. It reads the history that GPaste already keeps and puts your choice back on the clipboard itself, for text and images alike.</p>
+      <p>I wrote it because the existing popup silently failed to paste images.</p>
       <p class="tech">Python, GTK4, D-Bus</p>
       <p class="links"><a class="button" href="https://github.com/vijayaprm/clipwin">See the code</a></p>
     </div>
-    <figure>
-      <div class="popup" role="img" aria-label="Drawing of the clipwin popup, listing two text entries and an image">
-        <p class="keys"><kbd>Super</kbd> <kbd>V</kbd></p>
-        <p class="search">Search</p>
-        <p>npm run build</p>
-        <p class="pic"></p>
-        <p>Meeting moved to 4 pm</p>
-      </div>
-      <figcaption>Drawing of the popup with sample entries.</figcaption>
-    </figure>
+    <div class="demo">
+      <button class="keys" id="keys" aria-expanded="true" aria-controls="popup"><kbd>Super</kbd><kbd>V</kbd></button>
+      <div class="popup" id="popup"><input id="find" type="search" placeholder="Search" aria-label="Search the clipboard history" autocomplete="off"><div id="clips"></div></div>
+      <p class="readout" id="copied" aria-live="polite">Press the keys, search, pick something.</p>
+    </div>
   </article>
-</main>
-
-<section id="experience">
-  <h2>Experience</h2>
-  <ol>
-    <li><time>Jun 2026 to now</time><div><h3>Lead Engineer</h3><p>Healthcare technology startup. I lead a team of seven across frontend, API, Python and test automation.</p></div></li>
-    <li><time>Aug 2024 to Jun 2026</time><div><h3>Junior Software Developer</h3><p>Same company, and acting team lead for almost a year before the promotion. I wrote MongoDB aggregation pipelines in TypeScript, built a Kubernetes orchestrator on AWS that runs pods on demand, and helped add AI for classification, text extraction and summaries.</p></div></li>
-    <li><time>May 2024 to Jul 2024</time><div><h3>MERN Stack Developer Intern</h3><p>Same company. Backend APIs in Sails.js, aggregation pipelines, and unit tests with Mocha and Jest.</p></div></li>
-    <li><time>May 2023 to Oct 2023</time><div><h3>Web Developer Intern, Seller Square</h3><p>Built a catalog generator with the ChatGPT API, React, Python and Azure, and the React frontend for a web-based margin analyzer.</p></div></li>
-    <li><time>Graduated 2024</time><div><h3>B.Tech in Computer Science and Engineering</h3><p>Indian Institute of Information Technology, Tiruchirappalli. CGPA 8.5 out of 10. NetSec Club Coordinator and Training and Placement Cell Representative.</p></div></li>
-  </ol>
 </section>
 
 <section id="skills">
-  <h2>What I work with</h2>
-  <dl>
-    <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, C++, C, Shell</dd></div>
-    <div><dt>Web and data</dt><dd>React, Node.js, Express, FastAPI, Sails.js, MongoDB, PostgreSQL, MySQL</dd></div>
-    <div><dt>Infrastructure and testing</dt><dd>Kubernetes, AWS, Azure, Google Cloud, Linux, Git, Jest, Mocha</dd></div>
+  <h2 class="rise">What I work with, top to bottom</h2>
+  <dl id="skillrows">
+    <div><dt>Interface</dt><dd>React, TypeScript, JavaScript, HTML, CSS</dd></div>
+    <div><dt>API</dt><dd>Node.js, Express, FastAPI, Sails.js</dd></div>
+    <div><dt>Data</dt><dd>MongoDB, PostgreSQL, MySQL, Python</dd></div>
     <div><dt>AI</dt><dd>OpenAI API, PyTorch, local models, MCP servers</dd></div>
+    <div><dt>Tests</dt><dd>Jest, Mocha</dd></div>
+    <div><dt>Infrastructure</dt><dd>Kubernetes, AWS, Azure, Google Cloud, Linux, Git, Shell</dd></div>
   </dl>
 </section>
+</main>
 
 <footer id="contact">
-  <h2>Say hello</h2>
-  <p>LinkedIn is the best way to reach me. My open code is on GitHub.</p>
-  <p class="links"><a class="button" href="https://www.linkedin.com/in/vijaya-pratap-reddy">Message me on LinkedIn</a> <a href="https://github.com/vijayaprm">github.com/vijayaprm</a></p>
+  <img src="images/VPRM.jpg" width="624" height="811" loading="lazy" alt="Portrait of Vijay in a blue kurta with a leaf pattern">
+  <div>
+    <h2 class="rise">Say hello</h2>
+    <p>I studied Computer Science and Engineering at the Indian Institute of Information Technology, Tiruchirappalli, and graduated in 2024 with a CGPA of 8.5 out of 10. I was also NetSec Club Coordinator and a Training and Placement Cell Representative there.</p>
+    <p>LinkedIn is the best way to reach me.</p>
+    <p class="links"><a class="button" href="https://www.linkedin.com/in/vijaya-pratap-reddy">Message me on LinkedIn</a> <a href="https://github.com/vijayaprm">github.com/vijayaprm</a></p>
+  </div>
 </footer>
 <script src="script.js"></script>
 </body>
