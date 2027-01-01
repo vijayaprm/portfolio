@@ -90,6 +90,7 @@ section { padding: clamp(80px, 11vw, 160px) var(--side) 0; }
 .wide > .num { font-size: clamp(27px, 3.8vw, 50px); }
 .num em { font-style: normal; font-weight: 400; color: var(--soft); }
 .result p:not(.num) { color: var(--soft); }
+.num + p { margin-top: 12px; }
 .bars { display: grid; gap: 7px; margin: 20px 0 18px; }
 .bars i { height: 8px; border-radius: 4px; background: #3b3b42; transform-origin: 0 0; transform: scaleX(0); transition: transform 1.2s var(--ease) .35s; }
 .bars i + i { width: var(--w); min-width: 8px; background: var(--light); transform: scaleX(var(--from, 1)); }
